@@ -111,6 +111,22 @@ public class JsonUtils {
   }
 
   /**
+   * Reads a JSON file and converts its content to an object of the specified type.
+   *
+   * @param <T> the type of the object to be returned
+   * @param filePath the path to the JSON file
+   * @param typeRef the TypeReference describing the target type
+   * @return an object of the specified type with data read from the JSON file
+   */
+  public static <T> T file2obj(Path filePath, JsonType<T> typeRef) {
+    try {
+      return MAPPER.readValue(filePath.toFile(), typeRef);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  /**
    * Converts a JSON string to an object of the specified class.
    *
    * @param <T> the type of the object to be returned
